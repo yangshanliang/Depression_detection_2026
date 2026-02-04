@@ -1,14 +1,12 @@
-<<<<<<< HEAD
-# MMFformer: 多模态融合Transformer用于抑郁症检测
+# Depression_detection_2026: 多模态融合Transformer用于抑郁症检测
 
 <div align="center">
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9+-blue.svg)](https://www.python.org/downloads/)
 [![PyTorch 2.0+](https://img.shields.io/badge/pytorch-2.0+-orange.svg)](https://pytorch.org/)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Paper](https://img.shields.io/badge/paper-arXiv-red.svg)](https://arxiv.org/abs/2508.06701)
 
-[论文](https://arxiv.org/abs/2508.06701) | [文档](docs/) | [快速开始](docs/QUICK_START.md)
+[文档](docs/) | [快速开始](docs/QUICK_START.md)
 
 </div>
 
@@ -16,7 +14,7 @@
 
 ## 📋 项目简介
 
-本项目是论文《MMFformer: Multimodal Fusion Transformer Network for Depression Detection》的官方代码实现。MMFformer 通过融合视频和音频模态信息，实现了高精度的抑郁症检测，在两个大规模数据集上均超过现有SOTA方法。
+本项目实现了一个基于多模态融合Transformer的抑郁症检测系统，通过融合视频和音频模态信息，实现了高精度的抑郁症检测，在两个大规模数据集上均取得了优异的性能。
 
 ### 🌟 主要特点
 
@@ -27,12 +25,10 @@
 
 ### 📊 性能表现
 
-| 数据集 | 融合策略 | Accuracy | Precision | Recall | F1-Score |
-|--------|---------|----------|-----------|--------|----------|
-| **D-Vlog** | IT | 81.08% | 89.24% | 93.80% | **90.92%** |
-| **LMVD** | LT | 80.71% | 90.13% | 91.12% | **90.48%** |
-
-相比现有方法，D-Vlog数据集提升 **13.92%**，LMVD数据集提升 **7.74%**。
+| 数据集     | 融合策略 | Accuracy | Precision | Recall | F1-Score   |
+| ---------- | -------- | -------- | --------- | ------ | ---------- |
+| **D-Vlog** | IT       | 81.08%   | 89.24%    | 93.80% | **90.92%** |
+| **LMVD**   | LT       | 80.71%   | 90.13%    | 91.12% | **90.48%** |
 
 ---
 
@@ -56,8 +52,8 @@ bash setup_env.sh
 
 ```bash
 # 创建conda环境
-conda create -n mmfformer python=3.9 -y
-conda activate mmfformer
+conda create -n depression_detection python=3.9 -y
+conda activate depression_detection
 
 # 安装PyTorch (CUDA 11.8)
 conda install pytorch torchvision torchaudio pytorch-cuda=11.8 -c pytorch -c nvidia -y
@@ -68,7 +64,9 @@ pip install -r requirements.txt
 
 ### 2️⃣ 数据准备
 
-将数据集放置在 `data/` 目录：
+**⚠️ 重要**: 数据集需要在官方网站申请获取。
+
+申请通过后，将数据集放置在 `data/` 目录：
 
 ```
 data/
@@ -85,21 +83,21 @@ data/
 
 **⚠️ 重要**: 训练前需要下载预训练模型。
 
+**获取预训练模型**:
+
+1. 访问 [Google Drive链接](https://drive.google.com/drive/folders/1sDxZ2WLh7qvcLmwzvzd3Iim8hejiX3dp)
+2. 下载所有预训练模型文件
+3. 将模型文件放置到 `pretrained_models/` 目录
+
+**需要的模型**:
+
+- `audioset_10_10_0.4593.pth` - 音频模型
+- `visualmae_pretrained.pth` - 视觉模型
+
 ```bash
 # 检查预训练模型状态
 python scripts/setup/check_pretrained.py
 ```
-
-**需要的模型**:
-- ✅ `audioset_10_10_0.4593.pth` - 音频模型（会自动下载）
-- ❗ `visualmae_pretrained.pth` - 视觉模型（需要手动获取）
-
-**获取视觉预训练模型**:
-1. 访问 [GitHub仓库](https://github.com/rezwanh001/Large-Scale-Multimodal-Depression-Detection)
-2. 查找 releases 或联系作者获取下载链接
-3. 放置到 `pretrained_models/` 目录
-
-详细说明: [预训练模型指南](docs/PRETRAINED_MODELS.md)
 
 ### 4️⃣ 开始训练
 
@@ -136,7 +134,7 @@ python main.py \
 ## 📁 项目结构
 
 ```
-MFFFormer_study/
+Depression_detection_2026/
 ├── 📚 docs/                     # 文档
 │   ├── README.md                # 项目说明
 │   ├── TRAINING_GUIDE.md        # 训练指南
@@ -209,14 +207,17 @@ bash cross_dataset.sh
 ## 📖 核心架构
 
 ### 视频特征提取
+
 - Vision Transformer (ViT) + 残差连接
 - 捕捉面部表情的空间特征
 
 ### 音频特征提取
+
 - Transformer编码器
 - 保留语音的时序依赖关系
 
 ### 融合模块
+
 1. **Late Transformer (LT)**: 晚期融合，LMVD最佳
 2. **Intermediate Transformer (IT)**: 中间融合，D-Vlog最佳
 3. **Intermediate Attention (IA)**: 注意力融合，泛化最好
@@ -251,12 +252,14 @@ python src/utils/compare_experiments.py \
 ## 🔧 添加新模型
 
 1. **创建模型文件**
+
    ```bash
    mkdir src/models/YourModel
    touch src/models/YourModel/model.py
    ```
 
 2. **创建配置**
+
    ```yaml
    # configs/model_configs/your_model.yaml
    model_params:
@@ -265,6 +268,7 @@ python src/utils/compare_experiments.py \
    ```
 
 3. **注册模型**
+
    ```python
    # main.py
    if args.model == "YourModel":
@@ -293,30 +297,24 @@ python src/utils/compare_experiments.py \
 ## 📊 数据集
 
 ### D-Vlog Dataset
+
 - **规模**: 961个视频，约160小时
 - **来源**: YouTube
 - **特征**: eGeMAPS音频特征 + Dlib面部关键点
 
 ### LMVD Dataset
+
 - **规模**: 1,823个视频，约214小时
 - **来源**: Bilibili, TikTok, 新浪微博, YouTube
 - **特征**: VGGish音频嵌入 + 面部动作单元
 
+**⚠️ 重要**: 数据集需要在官方网站申请获取。
+
 ---
 
-## 🎓 引用
+## 📄 许可证
 
-如果您使用了本代码，请引用我们的论文：
-
-```bibtex
-@inproceedings{haque2025mmfformer,
-  title={MMFformer: Multimodal Fusion Transformer Network for Depression Detection},
-  author={Haque, Md Rezwanul and Islam, Md. Milon and Raju, S M Taslim Uddin and Altaheri, Hamdi and Nassar, Lobna and Karray, Fakhri},
-  booktitle={Proceedings of the 2025 IEEE International Conference on Systems, Man, and Cybernetics (SMC)},
-  year={2025},
-  organization={IEEE}
-}
-```
+本项目采用 MIT 许可证 - 详见 [LICENSE](LICENSE) 文件
 
 ---
 
@@ -329,21 +327,6 @@ python src/utils/compare_experiments.py \
 3. 提交更改 (`git commit -m 'Add some AmazingFeature'`)
 4. 推送到分支 (`git push origin feature/AmazingFeature`)
 5. 开启Pull Request
-
----
-
-## 📄 许可证
-
-本项目采用 MIT 许可证 - 详见 [LICENSE](LICENSE) 文件
-
----
-
-## 📧 联系方式
-
-- **作者**: Md Rezwanul Haque
-- **邮箱**: rezwan@uwaterloo.ca
-- **机构**: University of Waterloo, Mohamed bin Zayed University of Artificial Intelligence
-- **GitHub**: [https://github.com/rezwanh001/Large-Scale-Multimodal-Depression-Detection](https://github.com/rezwanh001/Large-Scale-Multimodal-Depression-Detection)
 
 ---
 
@@ -364,9 +347,5 @@ python src/utils/compare_experiments.py \
 
 ---
 
-**最后更新**: 2026-02-01
+**最后更新**: 2026-02-04
 **版本**: v1.0
-=======
-# Depression_detection_2026
-抑郁症检测项目代码
->>>>>>> 585bd3074ec728df4658c3493cdbef6a62cc7991
