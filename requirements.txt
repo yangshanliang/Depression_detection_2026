@@ -1,0 +1,28 @@
+# MMFformer 项目依赖
+
+# 深度学习框架
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio>=2.0.0
+
+# 数据处理
+numpy>=1.23.0
+scipy>=1.9.0
+scikit-learn>=1.2.0
+
+# 配置和工具
+pyyaml>=6.0
+tqdm>=4.65.0
+
+# 音频处理
+speechbrain>=0.5.14
+
+# Transformer相关
+transformers>=4.30.0
+
+# 实验追踪（可选）
+wandb>=0.15.0
+
+# 其他工具
+matplotlib>=3.7.0
+pandas>=2.0.0

@@ -1,0 +1,97 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# PyCharm
+.idea/
+
+# VSCode
+.vscode/
+*.code-workspace
+
+# 环境
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.conda/
+
+# 数据文件（太大，不应提交）
+data/
+*.npy
+*.npz
+*.h5
+*.hdf5
+
+# 模型权重和实验结果（太大，应单独管理）
+experiments/*/checkpoints/*.pt
+experiments/*/checkpoints/*.pth
+pretrained_models/*.pt
+pretrained_models/*.pth
+weights/*/checkpoints/*.pt
+weights/*/checkpoints/*.pth
+
+# 但保留目录结构
+!experiments/.gitkeep
+!pretrained_models/.gitkeep
+!weights/.gitkeep
+
+# 日志文件
+*.log
+*.out
+*.err
+logs/
+wandb/
+
+# 临时文件
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# 测试覆盖率
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+
+# 文档构建
+docs/_build/
+site/
+
+# 备份文件
+*.bak
+*.backup
+
+# 项目特定的临时文件
+project_code.txt
+merge_project_code.py
