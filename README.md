@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # MMFformer: 多模态融合Transformer用于抑郁症检测
 
 <div align="center">
@@ -365,3 +366,7 @@ python src/utils/compare_experiments.py \
 
 **最后更新**: 2026-02-01
 **版本**: v1.0
+=======
+# Depression_detection_2026
+抑郁症检测项目代码
+>>>>>>> 585bd3074ec728df4658c3493cdbef6a62cc7991
